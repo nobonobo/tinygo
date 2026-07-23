@@ -323,10 +323,10 @@ func handleStandardSetup(setup usb.Setup) bool {
 	}
 }
 
-// sendDescriptorData sends a descriptor, truncating it to fit maxLen or the buffer size.
+// sendDescriptorData sends a descriptor, truncating it to fit maxLen.
 func sendDescriptorData(data []byte, maxLen uint16) {
 	data = lenToCap(data)
-	data = data[:min(len(data), len(udd_ep_control_cache_buffer), int(maxLen))]
+	data = data[:min(len(data), int(maxLen))]
 	sendUSBPacket(0, data)
 }
 
